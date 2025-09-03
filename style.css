@@ -1,0 +1,263 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gutter: 10vw;
+    --primary-clr: hsl(209, 65%, 70%);
+    --secondary-clr: hsl(0, 65%, 71%);
+
+    --primary-clr-logo: hsl(209, 55%, 40%);
+    --secondary-clr-logo: hsl(0, 55%, 41%);
+}
+
+body {
+    min-height: 100vh;
+}
+
+header {
+    padding: 10px var(--gutter);
+    height: 77px;
+    background-color: var(--primary-clr);
+    display: flex;
+    justify-content: space-between;
+    /* align-items: center; */
+}
+
+header .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    background-image: linear-gradient(95deg, var(--primary-clr-logo) 30%, var(--secondary-clr-logo) 70%);
+    background-clip: text;
+    color: transparent;
+    align-self: center;
+}
+
+header .score {
+    flex: 0 0 120px;
+    padding: 5px 20px;
+    position: relative;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    background-color: antiquewhite;
+    border-radius: 5px;
+    color: white;
+    background-color: hsla(0, 0%, 0%, 0.7);
+    border: 2px solid black;
+}
+
+header .score.pass {
+    background-color: hsl(120, 100%, 45%);
+    color: hsl(120, 100%, 25%);
+}
+
+header .score.fail {
+    background-color: hsl(0, 100%, 60%);
+    color: hsl(0, 100%, 30%);
+}
+
+header .score::before {
+    content: '';
+    position: absolute;
+    left: 45%;
+    top: 5px;
+    bottom: 5px;
+    transform: translateX(-45%) rotate(35deg);
+    width: 3px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+header .score.fail::before {
+    background-color: hsl(0, 100%, 30%);
+
+}
+
+header .score.pass::before {
+    background-color: hsl(120, 100%, 25%);
+
+}
+
+header .score::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 4px solid black;
+    border-radius: 2px;
+}
+
+header .score.fail::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 4px solid hsl(0, 100%, 30%);
+    border-radius: 2px;
+}
+
+header .score.pass::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 4px solid hsl(120, 100%, 25%);
+    border-radius: 2px;
+}
+
+.score .frac.numerator {
+    align-self: flex-start;
+    font-size: 1.3rem;
+}
+
+.score .divider {
+    font-size: 2.2rem;
+} 
+
+.score .frac.denominator {
+    font-size: 1.5rem;
+    align-self: flex-end;
+}
+
+.container {
+    margin: 100px 0;
+    width: calc(100% - var(--gutter));
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.question_container {
+    position: relative;
+    flex: 0 0 300px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--secondary-clr);
+    /* overflow: hidden; */
+    z-index: 999;
+}
+
+.question_container::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 5px;
+    width: 100%;
+    height: 100%;
+    background-color: var(--secondary-clr);
+    border-radius: 10px;
+
+    z-index: -1;
+}
+
+.question_container .question_box {
+    position: relative;
+    padding: 20px;
+    flex: 1;
+    background-color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.question_box .result {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 10px 20px;
+    width: max-content;
+    border-radius: 0 8px 0 10px;
+}
+
+.question_box .result.correct {
+    background-color: hsl(120, 100%, 45%);
+    color: hsl(120, 100%, 25%);
+}
+
+.question_box .result.incorrect {
+    background-color: hsl(0, 100%, 60%);
+    color: hsl(0, 100%, 30%);
+}
+
+.question_box h2.question {
+    width: 45ch;
+    letter-spacing: 1.5px;
+}
+
+.question_box .options {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.options .input_field {
+
+}
+
+.input_field input {
+    /* font-size: 1.2rem; */
+} 
+
+.input_field label {
+    padding-left: 5px;
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+} 
+
+.question_container .points_container {
+    flex: 0 0 15%;
+    padding: 0 10px;
+    background-color: black;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-radius: 0 0 8px 8px;
+}
+
+.btn {
+    position: relative;
+    margin-top: 30px;
+    align-self: center;
+    padding: 10px 20px;
+    border: none;
+    outline: none;
+    text-align: center;
+    background-color: transparent;
+    font-size: 1.3rem;
+    letter-spacing: 1.3px;
+    z-index: 999;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -5px;
+    right: -5px;
+    bottom: 0;
+    background-color: hsla(0, 0%, 80%, 0.5);
+    z-index: -1;
+    transform: scale(0, 1);
+    transform-origin: left;
+
+    transition: transform 150ms ease-in;
+}
+
+.btn:hover::before {
+    transform: scale(1, 1);
+
+} 
+
+.submit::after {
+    content: '';
+    position: absolute;
+    left: -5px;
+    right: -5px;
+    height: 2px;
+    bottom: 0;
+    background-color: black;
+}
